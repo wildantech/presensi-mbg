@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Presentasi: Sistem Presensi Cerdas SPPG Nogotirto</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Gaya Kustom */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f7f9fb;
+            overflow: hidden;
+        }
+
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 4rem;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.8s ease-in-out, transform 0.8s ease-in-out;
+            transform: scale(0.98);
+        }
+
+        .slide.active {
+            opacity: 1;
+            pointer-events: auto;
+            transform: scale(1);
+        }
+
+        .slide-content {
+            background: white;
+            border-radius: 2rem;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            width: 100%;
+            height: 100%;
+            padding: 4rem;
+        }
+
+        .logo-text {
+            color: #14b8a6; /* teal-500 */
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigasi Slide -->
+    <div class="fixed bottom-8 right-8 z-50 flex space-x-3">
+        <button id="prevBtn" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-5 rounded-full shadow-lg transition duration-300 disabled:opacity-50">
+            <i class="fas fa-arrow-left"></i> Prev
+        </button>
+        <button id="nextBtn" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-5 rounded-full shadow-lg transition duration-300 disabled:opacity-50">
+            Next <i class="fas fa-arrow-right"></i>
+        </button>
+    </div>
+
+    <!-- Konten Presentasi -->
+    <div id="presentation-container">
+        
+        <!-- SLIDE 1: Judul -->
+        <section id="slide-1" class="slide active">
+            <div class="slide-content text-center flex flex-col justify-center items-center bg-teal-50 border-4 border-teal-200">
+                <div class="text-7xl font-extrabold text-teal-600 mb-4">SPPG Nogotirto IV</div>
+                <h1 class="text-6xl font-bold text-gray-800 mb-6">SISTEM PRESENSI CERDAS BERBASIS RFID</h1>
+                <p class="text-2xl text-gray-600">Transformasi Manajemen Kehadiran Pegawai dan Relawan</p>
+                
+                <div class="mt-12 text-xl font-semibold text-gray-500">
+                    Disusun oleh: [Nama Anda]
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 2: Permasalahan -->
+        <section id="slide-2" class="slide">
+            <div class="slide-content">
+                <h2 class="text-4xl font-extrabold text-red-600 mb-10 border-b-4 border-red-200 pb-3">🛑 Permasalahan dan Tantangan Saat Ini</h2>
+                <div class="grid grid-cols-2 gap-16">
+                    <div>
+                        <div class="flex items-start mb-8">
+                            <i class="fas fa-hourglass-half text-5xl text-red-500 mr-6 mt-1"></i>
+                            <div>
+                                <h3 class="text-2xl font-bold text-gray-700">Pencatatan Manual yang Memakan Waktu</h3>
+                                <p class="text-lg text-gray-600">Mengandalkan *form* atau buku register membutuhkan verifikasi manual yang lambat dan rentan kesalahan.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start mb-8">
+                            <i class="fas fa-clipboard-check text-5xl text-red-500 mr-6 mt-1"></i>
+                            <div>
+                                <h3 class="text-2xl font-bold text-gray-700">Inkonsistensi Data Kehadiran</h3>
+                                <p class="text-lg text-gray-600">Kesulitan menentukan jam masuk/pulang yang tepat, berdampak pada perhitungan total jam kerja dan lembur/telat.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex items-start mb-8">
+                            <i class="fas fa-wifi text-5xl text-red-500 mr-6 mt-1"></i>
+                            <div>
+                                <h3 class="text-2xl font-bold text-gray-700">Integrasi Data yang Terpisah</h3>
+                                <p class="text-lg text-gray-600">Data presensi tidak terhubung secara *real-time* ke sistem pelaporan atau manajemen lainnya (jika ada).</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <i class="fas fa-database text-5xl text-red-500 mr-6 mt-1"></i>
+                            <div>
+                                <h3 class="text-2xl font-bold text-gray-700">Analisis Kinerja yang Lambat</h3>
+                                <p class="text-lg text-gray-600">Proses rekapitulasi data bulanan untuk evaluasi kinerja memakan waktu yang lama dan tidak *instan*.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 3: Solusi RFID -->
+        <section id="slide-3" class="slide">
+            <div class="slide-content">
+                <h2 class="text-4xl font-extrabold text-teal-600 mb-10 border-b-4 border-teal-200 pb-3">✅ Solusi: SPPG RFID Smart Attendance</h2>
+                <div class="flex items-center space-x-12">
+                    <div class="w-1/3 p-6 bg-teal-50 rounded-xl border border-teal-200 shadow-xl text-center">
+                        <i class="fas fa-id-card-alt text-7xl text-teal-500 mb-4"></i>
+                        <h3 class="text-3xl font-bold text-gray-800">Kartu RFID Unik</h3>
+                        <p class="text-gray-600 mt-2">Setiap pegawai/relawan memiliki UID kartu yang terdaftar unik di database.</p>
+                    </div>
+                    <div class="w-2/3">
+                        <div class="mb-6">
+                            <h3 class="text-3xl font-bold text-gray-800">Otomatisasi & Akurasi</h3>
+                            <ul class="list-disc list-inside text-xl text-gray-600 space-y-2 mt-4 ml-6">
+                                <li>Pencatatan jam masuk/pulang yang **otomatis dan instan** (tanpa intervensi manual).</li>
+                                <li>Sistem secara cerdas membedakan antara **Check-In** dan **Check-Out** berdasarkan urutan waktu.</li>
+                                <li>Data waktu **sangat akurat** karena sinkron dengan *server*.</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h3 class="text-3xl font-bold text-gray-800 mt-8">Fitur Mode Ganda (Multi-Fungsi)</h3>
+                            <div class="flex space-x-6 mt-4 ml-6 text-xl">
+                                <span class="px-4 py-2 bg-indigo-100 text-indigo-700 rounded-lg font-semibold border border-indigo-300">Mode PRESENSI</span>
+                                <span class="px-4 py-2 bg-red-100 text-red-700 rounded-lg font-semibold border border-red-300">Mode REGISTRASI</span>
+                            </div>
+                            <p class="text-lg text-gray-600 mt-3 ml-6">Memungkinkan pendaftaran UID kartu baru ke data pegawai melalui perangkat yang sama (dikelola admin).</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 4: Arsitektur (Konsep) -->
+        <section id="slide-4" class="slide">
+            <div class="slide-content text-center">
+                <h2 class="text-4xl font-extrabold text-indigo-600 mb-10 border-b-4 border-indigo-200 pb-3">⚙️ Arsitektur Sistem Presensi</h2>
+                <div class="flex justify-center items-center h-[70%]">
+                    <div class="w-1/4">
+                        <div class="p-6 bg-gray-100 rounded-xl border border-gray-300 shadow-md">
+                            <i class="fas fa-broadcast-tower text-6xl text-gray-500 mb-3"></i>
+                            <p class="font-bold text-xl">Perangkat RFID (ESP8266)</p>
+                            <span class="text-sm text-gray-600">(Pembaca MFRC522 & LCD)</span>
+                        </div>
+                    </div>
+                    <i class="fas fa-arrow-right text-5xl text-indigo-400 mx-8"></i>
+                    <div class="w-1/4">
+                        <div class="p-6 bg-green-100 rounded-xl border border-green-300 shadow-md">
+                            <i class="fas fa-wifi text-6xl text-green-600 mb-3"></i>
+                            <p class="font-bold text-xl">Koneksi Wi-Fi</p>
+                            <span class="text-sm text-gray-600">HTTP POST Request</span>
+                        </div>
+                    </div>
+                    <i class="fas fa-arrow-right text-5xl text-indigo-400 mx-8"></i>
+                    <div class="w-1/4">
+                        <div class="p-6 bg-indigo-100 rounded-xl border border-indigo-300 shadow-md">
+                            <i class="fas fa-server text-6xl text-indigo-600 mb-3"></i>
+                            <p class="font-bold text-xl">Server Pusat (Laravel)</p>
+                            <span class="text-sm text-gray-600">(Database MySQL)</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="text-lg text-gray-700 mt-6">
+                    Setiap *tap* kartu mengirim UID ke API Laravel yang kemudian memproses data dan menyimpannya secara terpusat.
+                </div>
+            </div>
+        </section>
+        
+        <!-- SLIDE 5: Laporan dan Analisis -->
+        <section id="slide-5" class="slide">
+            <div class="slide-content">
+                <h2 class="text-4xl font-extrabold text-purple-600 mb-10 border-b-4 border-purple-200 pb-3">📈 Laporan dan Analisis Kinerja</h2>
+                <div class="grid grid-cols-3 gap-10">
+                    <div class="p-6 bg-purple-50 rounded-xl border border-purple-200 shadow-md">
+                        <i class="fas fa-clock text-5xl text-purple-500 mb-3"></i>
+                        <h3 class="text-2xl font-bold text-gray-700">Perhitungan Otomatis</h3>
+                        <ul class="list-disc list-inside text-lg text-gray-600 mt-2 ml-4">
+                            <li>Total Jam Kerja.</li>
+                            <li>Keterlambatan (Menit).</li>
+                            <li>Jam Lembur (Menit).</li>
+                        </ul>
+                    </div>
+                    <div class="p-6 bg-purple-50 rounded-xl border border-purple-200 shadow-md">
+                        <i class="fas fa-file-export text-5xl text-purple-500 mb-3"></i>
+                        <h3 class="text-2xl font-bold text-gray-700">Rekapitulasi Cepat</h3>
+                        <p class="text-lg text-gray-600 mt-2">Data log presensi dapat diakses dan diekspor dalam hitungan detik untuk kebutuhan pelaporan bulanan.</p>
+                    </div>
+                    <div class="p-6 bg-purple-50 rounded-xl border border-purple-200 shadow-md">
+                        <i class="fas fa-filter text-5xl text-purple-500 mb-3"></i>
+                        <h3 class="text-2xl font-bold text-gray-700">Filter Fleksibel</h3>
+                        <p class="text-lg text-gray-600 mt-2">Admin dapat memfilter data berdasarkan rentang tanggal, divisi, atau status relawan/pegawai.</p>
+                    </div>
+                </div>
+                <div class="mt-10 p-5 bg-white border-l-8 border-purple-500 rounded-xl shadow-lg">
+                    <p class="text-xl font-medium text-gray-700">
+                        <i class="fas fa-chart-line mr-3 text-purple-600"></i> **Manfaat Utama:** Data Kinerja Pegawai dapat dianalisis secara *real-time* untuk pengambilan keputusan yang lebih baik.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 6: Kesimpulan & Next Step -->
+        <section id="slide-6" class="slide">
+            <div class="slide-content text-center flex flex-col justify-center items-center bg-teal-50 border-4 border-teal-200">
+                <h2 class="text-5xl font-extrabold text-teal-600 mb-6">🚀 Kesimpulan dan Langkah Selanjutnya</h2>
+                <ul class="list-none text-2xl text-gray-700 space-y-4 max-w-3xl mx-auto">
+                    <li><span class="font-bold text-indigo-600">Sistem Presensi:</span> Sudah **Siap Digunakan** untuk penggantian sistem manual.</li>
+                    <li><span class="font-bold text-indigo-600">Akurasi:</span> Data waktu yang tercatat 100% akurat dan anti-kecurangan.</li>
+                    <li><span class="font-bold text-indigo-600">Efisiensi:</span> Menghemat waktu administrasi dan rekapitulasi.</li>
+                </ul>
+                
+                <div class="mt-12 text-3xl font-bold text-gray-800 p-4 bg-yellow-100 rounded-xl border-4 border-yellow-300">
+                    Presentasi Selanjutnya: Modul **Inventory (Gudang)**
+                </div>
+
+                <p class="mt-6 text-xl text-gray-600">Terima kasih. Apakah ada pertanyaan mengenai Sistem Presensi?</p>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- Script Kontrol Slide -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const slides = document.querySelectorAll('.slide');
+            const totalSlides = slides.length;
+            let currentSlideIndex = 0;
+
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+
+            function updateSlide(newIndex) {
+                // Batasi indeks
+                if (newIndex < 0 || newIndex >= totalSlides) {
+                    return;
+                }
+
+                // Hapus kelas 'active' dari slide lama
+                slides[currentSlideIndex].classList.remove('active');
+
+                // Update indeks
+                currentSlideIndex = newIndex;
+
+                // Tambahkan kelas 'active' ke slide baru
+                slides[currentSlideIndex].classList.add('active');
+
+                // Update status tombol
+                prevBtn.disabled = currentSlideIndex === 0;
+                nextBtn.disabled = currentSlideIndex === totalSlides - 1;
+
+                // Tampilkan nomor slide di tombol (opsional)
+                nextBtn.innerHTML = `Next (${currentSlideIndex + 1}/${totalSlides}) <i class="fas fa-arrow-right"></i>`;
+                prevBtn.innerHTML = `<i class="fas fa-arrow-left"></i> Prev (${currentSlideIndex + 1}/${totalSlides})`;
+            }
+
+            // Handler Tombol
+            nextBtn.addEventListener('click', () => updateSlide(currentSlideIndex + 1));
+            prevBtn.addEventListener('click', () => updateSlide(currentSlideIndex - 1));
+
+            // Handler Keyboard (Panah Kiri/Kanan)
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'ArrowRight') {
+                    updateSlide(currentSlideIndex + 1);
+                } else if (e.key === 'ArrowLeft') {
+                    updateSlide(currentSlideIndex - 1);
+                }
+            });
+
+            // Inisialisasi slide pertama
+            updateSlide(0);
+
+            // Font Awesome (untuk ikon)
+            const script = document.createElement('script');
+            script.src = "https://kit.fontawesome.com/a076d05399.js";
+            script.crossOrigin = "anonymous";
+            document.head.appendChild(script);
+        });
+    </script>
+</body>
+</html>
